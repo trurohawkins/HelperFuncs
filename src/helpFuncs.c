@@ -348,6 +348,8 @@ uint64_t nowUS() {
 	return (uint64_t)ts.tv_sec * 1000000ULL + (uint64_t)ts.tv_nsec / 1000ULL;
 }
 
+void (*debugFunc)(char*) = &debugWrite;
+
 void debugWrite(char *message) {
 	FILE *fptr;
 	fptr = fopen("debug.log", "a");
@@ -355,7 +357,22 @@ void debugWrite(char *message) {
 	fclose(fptr);
 }
 
+void debugPrintf(const char *format, ...) {
+	char buff[100];
+	va_list args;
+	va_start(args, format);
+	vsprintf(buff, format, args);
+	va_end(args);
+	debugFunc(buff);
+}
 
+void setDebugFunc(void (*func)(char*)) {
+	debugFunc = func;
+}
+
+void resetDebugFunc() {
+	setDebugFunc(&debugWrite);
+}
 
 void testFunc() {
 	printf("caca poo poo poo\n");

@@ -9,6 +9,7 @@
 #include <math.h>
 #include <limits.h>
 #include <stdint.h>
+#include <stdarg.h>
 //#include "file.h"
 
 void initDirections();
@@ -49,6 +50,9 @@ int divideUp(int num, int den);
 uint64_t nowMS();
 uint64_t nowUS();
 void debugWrite(char *message);
+void debugPrintf(const char *format, ...);
+void setDebugFunc(void (*func)(char*));
+void resetDebugFunc();
 
 void testFunc();
 #endif
