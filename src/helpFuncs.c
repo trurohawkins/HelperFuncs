@@ -357,6 +357,15 @@ void debugWrite(char *message) {
 	fclose(fptr);
 }
 
+void printfFile(const char *format, ...) {
+	char buff[100];
+	va_list args;
+	va_start(args, format);
+	vsprintf(buff, format, args);
+	va_end(args);
+	debugWrite(buff);
+}
+
 void debugPrintf(const char *format, ...) {
 	char buff[100];
 	va_list args;

@@ -51,6 +51,7 @@ uint64_t nowMS();
 uint64_t nowUS();
 void debugWrite(char *message);
 void debugPrintf(const char *format, ...);
+void printfFile(const char *format, ...);
 void setDebugFunc(void (*func)(char*));
 void resetDebugFunc();
 
